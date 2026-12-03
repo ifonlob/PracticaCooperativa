@@ -1,99 +1,56 @@
-# Plantilla de equipo — práctica cooperativa UD1
+# Práctica cooperativa UD1 - HTTP y Hello Server
 
-Este repositorio es el punto de partida técnico para la práctica. La
-[descripción completa, criterios y rúbrica](https://github.com/IES-Rafael-Alberti/dwes/blob/main/ud01-introduccion-entorno-servidor/03-ejercicios/03-practica-cooperativa-2026/README.md)
-prevalece si alguna instrucción de este fichero queda desactualizada.
+## Equipo y responsabilidades
 
-Este repositorio es una plantilla pública. El profesorado crea desde ella un
-repositorio privado por equipo y añade a sus integrantes; el equipo trabaja y
-entrega en ese repositorio privado, no en la plantilla pública. En GitHub, el
-equipo no debe pulsar «Use this template» para trabajar directamente sobre la
-plantilla común.
+**Equipo Hamburguesa**
 
-## 1. Completar al crear el repositorio
-
-- **Equipo:** Equipo Hamburguesa
-- **Integrantes y usuario GitHub:** Irene Foncubierta Lobatón y Jordi Antonio Vázquez lópez 
-- **Responsabilidades/slices:** identificar quién se responsabiliza de cada
-  evidencia; el trabajo puede revisarse en equipo.
-
-| Integrante | Usuario GitHub | Slice o responsabilidad |
+| Integrante | GitHub | Responsabilidad prevista |
 |---|---|---|
-| Irene Foncubierta Lobatón | `@ifonlob` | HTTP / traza |
-| Jordi Antonio Vázquez lópez  | `@jvazlop` | Endpoint y prueba TDD |
-| Irene Foncubierta Lobatón | `@ifonlob` | Seguridad o error controlado |
-| Jordi Antonio Vázquez lópez  | `@jvazlop` | Integración, documentación y apoyo |
+| Irene Foncubierta Lobatón | `@ifonlob` | HTTP / traza y seguridad / error |
+| Jordi Antonio Vázquez López | `@jvazlop` | Endpoint / TDD e integración / documentación |
 
-No añadas contraseñas, tokens, cookies reales, datos personales ni rutas
-locales del equipo.
 
-## 2. Preparar y comprobar la línea base
+## Rutas y cliente HTTP
 
-Requisitos: JDK 25, Git y acceso inicial a Maven Central. Abre una terminal en
-la raíz del repositorio:
+| Método | Ruta | Respuesta correcta |
+|---|---|---|
+| GET | `/` | `200`, HTML con el saludo |
+| GET | `/api/hello` | `200`, JSON con `message` |
+| GET | `/api/info` | `200`, JSON con `application` y `purpose` |
+| GET | `/health` | `200`, JSON con `status: UP` |
 
-```bash
-java -version
-./mvnw --version
-./mvnw test
+El contrato de `/api/info` es:
+
+```json
+{"application":"hello-server","purpose":"observe-server-execution"}
 ```
 
-En Windows, ejecuta `mvnw.cmd --version` y `mvnw.cmd test`. La plantilla debe
-pasar primero las tres pruebas existentes. En esta fase no se modifica aún la
-aplicación: confirma que el entorno y las pruebas de partida funcionan.
+## Pruebas y evidencias
 
-## 3. Repartir y construir evidencias
+**8 pruebas, 0 fallos, 0 errores y 0 omitidas `BUILD SUCCESS`.**
+Cuatro pruebas usan MockMvc para los contratos originales otras cuatro arrancan
+Tomcat en un puerto aleatorio y hacen peticiones HTTP reales para comprobar la
+cabecera de seguridad, el HTML, el JSON y los errores 404/405.
 
-### Slice HTTP
+| Evidencia | Documento |
+|---|---|
+| Rojo de `/api/info`, anterior a su implementación | [TDD rojo](docs/evidencias/tdd-rojo.md) |
+| Verde original de cuatro pruebas y repaso de refactorización | [TDD verde](docs/evidencias/tdd-verde.md) |
+| Traza original y actual, cliente/servidor y explicación HTTP | [HTTP](docs/evidencias/http-api-info.md) |
+| Errores reales 404/405 y medida HTTP implementada | [Seguridad y error](docs/evidencias/seguridad-error.md) |
+| Rojo de seguridad y verificación actual de ocho pruebas | [Verificación](docs/evidencias/verificacion-actual.md) |
 
-- Capturar una petición y su respuesta con HTTPie o Insomnia/Postman.
-- Explicar método, ruta, estado, cabeceras y cuerpo.
-- Redactar cualquier cookie, token o valor `Authorization` como
-  `<REDACTED>`.
 
-### Slice endpoint y TDD
+![Rojo original: 404 en lugar de 200](docs/evidencias/tdd-rojo.png)
+![Verde original: cuatro pruebas correctas](docs/evidencias/tdd-verde.png)
+![Petición original con HTTPie](docs/evidencias/http-api-info.png)
 
-- Añadir un test para `GET /api/info` **antes** de implementar la ruta.
-- El contrato mínimo del endpoint es JSON con `application` igual a
-  `hello-server` y `purpose` igual a `observe-server-execution`.
-- Ejecutar el test nuevo: debe fallar porque la ruta aún no está implementada,
-  no por un error de compilación.
-- Añadir el cambio mínimo y volver a ejecutar `./mvnw test`.
-- Conservar evidencia textual breve del paso rojo y del paso verde.
+## Seguridad y alcance
 
-### Slice seguridad/error
+`HttpSecurityFilter` añade `X-Content-Type-Options: nosniff` sin cambiar los
+cuerpos de las rutas existentes. Asimismo, las pruebas comprueban que también aparece en
+los errores y que sus cuerpos no incluyen trazas, excepciones ni mensajes
+internos en la configuración probada.
 
-- Probar una ruta inexistente o documentar un error/límite controlado.
-- Justificar una medida HTTP relacionada con la respuesta o la traza.
-- No afirmar que el starter implemente autenticación, roles o una API REST
-  completa.
 
-## 4. Trabajo en Git y revisión
 
-1. Crear issues pequeños para los slices y asignar responsables.
-2. Trabajar en ramas o commits que permitan identificar las contribuciones.
-3. Revisar cambios de otros integrantes antes de integrar.
-4. Usar el issue de entrega como checklist y cerrar solo lo que esté demostrado.
-
-Se incluyen formularios iniciales de issue en `.github/ISSUE_TEMPLATE/`.
-Etiquetas sugeridas para organizar el trabajo: `hito`, `pruebas`, `seguridad`
-y `documentacion`.
-
-## 5. Entrega y defensa
-
-- README del equipo actualizado con integrantes, slices, comandos y resultado
-  de las pruebas.
-- Issue de entrega con enlaces y checklist completado.
-- Traza HTTP y cualquier colección/instrucción de cliente necesaria.
-- Cada integrante entrega **individualmente en Moodle el enlace al mismo
-  repositorio** y puede explicar su slice en la defensa de grupo.
-- Aplicar la política de IA indicada en la tarea y las normas de UD1; no usar
-  IA generativa para resolver o redactar esta actividad.
-
-## Alcance del starter
-
-Incluye Spring Boot 4.0.5, JDK 25, Maven Wrapper, un controlador mínimo con
-HTML, JSON y `/health`, y tres pruebas verdes. No incluye la solución de
-`/api/info`, la práctica resuelta, respuestas de cuestionarios ni datos de
-alumnado. CRUD, persistencia, OpenAPI y autenticación completa quedan fuera de
-este ejercicio de UD1.
