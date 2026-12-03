@@ -59,8 +59,19 @@ rutas personales.
 
 ![Prueba de api info fallando con 404 en lugar de 200](docs/evidencias/tdd-rojo.png)
 
-Las capturas del verde y de HTTP están pendientes de añadir; sus salidas
-textuales reales ya están enlazadas arriba.
+### Captura del verde
+
+Las cuatro pruebas pasan sin fallos ni errores.
+
+![Cuatro pruebas correctas y BUILD SUCCESS](docs/evidencias/tdd-verde.png)
+
+### Captura de la petición HTTP
+
+HTTPie recibe un `200`, contenido JSON y los dos campos esperados.
+Los comandos utilizados están en la evidencia textual enlazada arriba.
+Las capturas están recortadas para ocultar las rutas personales.
+
+![Petición a api info y respuesta JSON correcta](docs/evidencias/http-api-info.png)
 
 Para probarlo en local, arranca `.\mvnw.cmd spring-boot:run` y, desde otra
 terminal, ejecuta `http GET http://localhost:8080/api/info`. Para parar el
@@ -95,7 +106,7 @@ Tenemos Spring Boot 4.0.5, JDK 25, las rutas `/`, `/api/hello`, `/health` y
 `/api/info`, y cuatro pruebas. No hemos añadido base de datos, CRUD,
 autenticación, roles ni OpenAPI.
 
-Las evidencias enlazadas son fragmentos de ejecuciones reales y una captura
-del rojo en IntelliJ. No subimos tokens, cookies reales,
+Las evidencias enlazadas son fragmentos de ejecuciones reales y capturas
+del rojo, del verde y de HTTP en IntelliJ. No subimos tokens, cookies reales,
 credenciales ni rutas personales; cualquier valor sensible debe aparecer como
 `<REDACTED>`.
