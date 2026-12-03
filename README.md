@@ -51,6 +51,17 @@ sin fallos ni errores.
 - [Verde y repaso de refactorización](docs/evidencias/tdd-verde.md).
 - [Petición y respuesta reales con HTTPie](docs/evidencias/http-api-info.md).
 
+### Captura del rojo en IntelliJ
+
+Reprodujimos el commit `1c2a224` en una copia separada para capturar el fallo
+sin tocar la implementación actual. Recortamos la imagen para no mostrar
+rutas personales.
+
+![Prueba de api info fallando con 404 en lugar de 200](docs/evidencias/tdd-rojo.png)
+
+Las capturas del verde y de HTTP están pendientes de añadir; sus salidas
+textuales reales ya están enlazadas arriba.
+
 Para probarlo en local, arranca `.\mvnw.cmd spring-boot:run` y, desde otra
 terminal, ejecuta `http GET http://localhost:8080/api/info`. Para parar el
 servidor, usa `Ctrl+C` en la terminal de arranque.
@@ -73,7 +84,8 @@ Las tareas de Irene están en los issues
 [Seguridad y error #2](https://github.com/ifonlob/PracticaCooperativa/issues/2).
 Siguen abiertos: la captura del endpoint no da por terminadas esas tareas.
 
-Quedan pendientes el issue y la PR de nuestra parte, la revisión de Irene,
+La propuesta de nuestra parte se envía en una PR contra `develop`.
+Quedan pendientes el issue de nuestra parte, la revisión de Irene,
 incorporar sus evidencias y preparar el issue de entrega y el tag o release.
 No marcamos como terminado lo que todavía no está demostrado.
 
@@ -83,7 +95,7 @@ Tenemos Spring Boot 4.0.5, JDK 25, las rutas `/`, `/api/hello`, `/health` y
 `/api/info`, y cuatro pruebas. No hemos añadido base de datos, CRUD,
 autenticación, roles ni OpenAPI.
 
-Las evidencias enlazadas son fragmentos de ejecuciones reales. No hay capturas
-gráficas de IntelliJ añadidas todavía. No subimos tokens, cookies reales,
+Las evidencias enlazadas son fragmentos de ejecuciones reales y una captura
+del rojo en IntelliJ. No subimos tokens, cookies reales,
 credenciales ni rutas personales; cualquier valor sensible debe aparecer como
 `<REDACTED>`.
