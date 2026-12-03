@@ -12,17 +12,17 @@ plantilla común.
 
 ## 1. Completar al crear el repositorio
 
-- **Equipo:** nombre o identificador acordado.
-- **Integrantes y usuario GitHub:** completar la tabla.
+- **Equipo:** Equipo Hamburguesa
+- **Integrantes y usuario GitHub:** Irene Foncubierta Lobatón y Jordi Antonio Vázquez lópez 
 - **Responsabilidades/slices:** identificar quién se responsabiliza de cada
   evidencia; el trabajo puede revisarse en equipo.
 
 | Integrante | Usuario GitHub | Slice o responsabilidad |
 |---|---|---|
-| Integrante 1 | `@usuario` | HTTP / traza |
-| Integrante 2 | `@usuario` | Endpoint y prueba TDD |
-| Integrante 3 | `@usuario` | Seguridad o error controlado |
-| Integrante 4 (si procede) | `@usuario` | Integración, documentación y apoyo |
+| Irene Foncubierta Lobatón | `@ifonlob` | HTTP / traza |
+| Jordi Antonio Vázquez lópez  | `@jvazlop` | Endpoint y prueba TDD |
+| Irene Foncubierta Lobatón | `@ifonlob` | Seguridad o error controlado |
+| Jordi Antonio Vázquez lópez  | `@jvazlop` | Integración, documentación y apoyo |
 
 No añadas contraseñas, tokens, cookies reales, datos personales ni rutas
 locales del equipo.
