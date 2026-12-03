@@ -90,6 +90,40 @@ y `documentacion`.
 - Aplicar la política de IA indicada en la tarea y las normas de UD1; no usar
   IA generativa para resolver o redactar esta actividad.
 
+## Cómo va nuestra parte de `/api/info`
+
+El endpoint ya devuelve `application: hello-server` y
+`purpose: observe-server-execution` como JSON. No hemos cambiado las otras rutas.
+
+Lo hemos comprobado con JDK 25.0.4.1 y Maven Wrapper 3.9.11:
+
+```powershell
+.\mvnw.cmd --version
+.\mvnw.cmd test
+```
+
+Primero pasaron las tres pruebas originales. Después añadimos la prueba nueva,
+vimos el 404 y solo entonces implementamos la ruta. Ahora pasan las cuatro,
+sin fallos ni errores.
+
+- [Rojo: prueba antes de la implementación](docs/evidencias/tdd-rojo.md).
+- [Verde y repaso de refactorización](docs/evidencias/tdd-verde.md).
+- [Petición y respuesta reales con HTTPie](docs/evidencias/http-api-info.md).
+
+Para probarlo en local, arranca `.\mvnw.cmd spring-boot:run` y, desde otra
+terminal, ejecuta `http GET http://localhost:8080/api/info`. Para parar el
+servidor, usa `Ctrl+C` en la terminal de arranque.
+En Linux/macOS, los mismos comandos Maven se lanzan con `./mvnw`.
+
+Separamos el trabajo en `feat/api-info-tdd` para el endpoint y las pruebas,
+y `feat/documentacion-api-info` para la documentación y la captura HTTP.
+La segunda rama parte de la primera; si se revisan con dos PR, la de
+documentación debe apuntar primero a la del endpoint para no mezclar los diffs.
+
+Quedan pendientes los issues y las PR, la revisión de Irene, integrar su parte
+y preparar el issue de entrega y el tag o release. La captura del endpoint no
+da por terminada su parte de HTTP ni la de seguridad/error.
+
 ## Alcance del starter
 
 Incluye Spring Boot 4.0.5, JDK 25, Maven Wrapper, un controlador mínimo con
